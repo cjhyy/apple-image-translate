@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEIC to JPG Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 HEIC to JPG Converter</h1>
+            <p>将苹果手机HEIC照片转换为JPG格式</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">📁</div>
+                        <h3>选择HEIC文件</h3>
+                        <p>点击选择文件或拖拽文件到此区域</p>
+                        <button class="select-btn" id="selectBtn">选择文件</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="file-list" id="fileList" style="display: none;">
+                <h3>选择的文件：</h3>
+                <ul id="fileItems"></ul>
+            </div>
+
+            <div class="options">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="createZipCheckbox">
+                    <span class="checkmark"></span>
+                    <span class="checkbox-text">转换完成后创建ZIP文件</span>
+                </label>
+            </div>
+
+            <div class="controls">
+                <button class="convert-btn" id="convertBtn" disabled>开始转换</button>
+                <button class="clear-btn" id="clearBtn" disabled>清空列表</button>
+            </div>
+
+            <div class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">准备转换...</div>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h3>转换结果：</h3>
+                <div class="result-list" id="resultList"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>支持HEIC和HEIF格式文件</p>
+        </footer>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

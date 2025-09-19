@@ -1,0 +1,61 @@
+{
+  "name": "heic-to-jpg-converter",
+  "version": "1.0.0",
+  "description": "一个将苹果手机HEIC照片转换为JPG格式的Electron应用",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder"
+  },
+  "keywords": ["electron", "heic", "jpg", "converter", "image"],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "dependencies": {
+    "heic-convert": "^1.2.4",
+    "archiver": "^6.0.1"
+  },
+  "build": {
+    "appId": "com.example.heic-to-jpg-converter",
+    "productName": "HEIC to JPG Converter",
+    "directories": {
+      "output": "dist"
+    },
+    "icon": "mimi.png",
+    "files": [
+      "**/*",
+      "!node_modules/.cache/**/*",
+      "!node_modules/.bin/**/*"
+    ],
+    "includeSubNodeModules": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "dir",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "mac": {
+      "target": "dir"
+    },
+    "linux": {
+      "target": "dir"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "HEIC转JPG转换器"
+    }
+  }
+}
